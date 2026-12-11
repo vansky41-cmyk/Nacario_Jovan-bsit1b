@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>My Interactive Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-main: #0b0e14;
+    --bg-panel: #131822;
+    --bg-card: #1a2130;
+    --bg-card-hover: #222b3e;
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --border-active: rgba(99, 102, 241, 0.5);
+    --text-primary: #f3f4f6;
+    --text-secondary: #9ca3af;
+    --text-muted: #6b7280;
+    --accent: #6366f1;
+    --accent-hover: #4f46e5;
+    --accent-glow: rgba(99, 102, 241, 0.25);
+    --success: #10b981;
+    --radius-lg: 16px;
+    --radius-md: 12px;
+    --radius-sm: 8px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.5;
+  }
+
+  /* Dashboard Layout */
+  .dashboard-shell {
+    display: grid;
+    grid-template-columns: 260px 1fr 290px;
+    min-height: 100vh;
+    max-width: 1600px;
+    margin: 0 auto;
+  }
+
+  /* Left Sidebar */
+  .sidebar {
+    background-color: var(--bg-panel);
+    border-right: 1px solid var(--border-subtle);
+    padding: 24px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+  }
+
+  .brand-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 8px 24px;
+    border-bottom: 1px solid var(--border-subtle);
+    margin-bottom: 20px;
+  }
+
+  .brand-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #6366f1, #ec4899);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 18px;
+    color: #fff;
+    flex-shrink: 0;
+  }
+
+  .brand-info h1 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .brand-info span {
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  .nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .nav-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: var(--radius-md);
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+  }
+
+  .nav-btn:hover {
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-primary);
+  }
+
+  .nav-btn.active {
+    background: rgba(99, 102, 241, 0.14);
+    border-color: var(--border-active);
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .nav-btn svg {
+    width: 18px;
+    height: 18px;
+    opacity: 0.85;
+  }
+
+  .sidebar-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid var(--border-subtle);
+    transition: all 0.2s ease;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  .btn-primary:hover {
+    background: var(--accent-hover);
+    box-shadow: 0 4px 16px var(--accent-glow);
+  }
+
+  .btn-secondary {
+    background: var(--bg-card);
+    color: var(--text-primary);
+  }
+
+  .btn-secondary:hover {
+    background: var(--bg-card-hover);
+  }
+
+  /* Center Main Stage */
+  .main-content {
+    padding: 28px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    overflow-y: auto;
+  }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .page-title h2 {
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  .page-title p {
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+
+  .search-box {
+    position: relative;
+    width: 280px;
+  }
+
+  .search-box input {
+    width: 100%;
+    padding: 10px 14px 10px 38px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-panel);
+    color: var(--text-primary);
+    font-size: 13px;
+    outline: none;
+  }
+
+  .search-box input:focus {
+    border-color: var(--accent);
+  }
+
+  .search-box svg {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    color: var(--text-muted);
+  }
+
+  /* Views */
+  .page-view {
+    display: none;
+    flex-direction: column;
+    gap: 24px;
+    animation: fadeIn 0.25s ease;
+  }
+
+  .page-view.active {
+    display: flex;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* 3D / Featured Stage */
+  .stage-container {
+    background: radial-gradient(circle at top, #1e2638 0%, var(--bg-panel) 75%);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stage-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+  }
+
+  .stage-badge {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #818cf8;
+    background: rgba(99, 102, 241, 0.15);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .stage-controls {
+    display: flex;
+    gap: 8px;
+  }
+
+  .icon-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-card);
+    color: var(--text-primary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+  }
+
+  .icon-btn:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .carousel-viewport {
+    perspective: 1200px;
+    min-height: 290px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .featured-card {
+    width: 100%;
+    max-width: 680px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-active);
+    border-radius: var(--radius-lg);
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    overflow: hidden;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .featured-card:hover {
+    transform: rotateY(-2deg) rotateX(2deg) translateY(-3px);
+  }
+
+  .featured-thumb {
+    width: 100%;
+    height: 100%;
+    min-height: 240px;
+    object-fit: cover;
+    background: #111622;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+
+  .featured-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .featured-body {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .tag-pill {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: rgba(16, 185, 129, 0.14);
+    color: #34d399;
+    margin-bottom: 6px;
+  }
+
+  .featured-body h3 {
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .featured-body p {
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .featured-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-subtle);
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  /* Filter Tabs */
+  .filter-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .filter-pills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .filter-pill {
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 500;
+    background: var(--bg-panel);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-subtle);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .filter-pill.active, .filter-pill:hover {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  /* Activities Grid */
+  .activities-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 18px;
+  }
+
+  .activity-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .activity-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-active);
+    background: var(--bg-card);
+  }
+
+  .activity-card.selected {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent-glow);
+  }
+
+  .card-img {
+    height: 145px;
+    background: #101520;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .card-body {
+    padding: 15px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .card-body h4 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .card-body p {
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11.5px;
+    color: var(--text-muted);
+  }
+
+  /* About & Contact Panels */
+  .content-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+  }
+
+  .content-card h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+  }
+
+  .skills-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .skill-chip {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    color: var(--text-primary);
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+
+  .form-group label {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+
+  .form-group input, .form-group textarea, .form-group select {
+    background: var(--bg-main);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 13.5px;
+    outline: none;
+  }
+
+  .form-group input:focus, .form-group textarea:focus {
+    border-color: var(--accent);
+  }
+
+  /* Right Widget Panel */
+  .right-panel {
+    background: var(--bg-panel);
+    border-left: 1px solid var(--border-subtle);
+    padding: 24px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+  }
+
+  .widget-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 16px;
+  }
+
+  .widget-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  /* Fixed CSS rule */
+  .note-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background: rgba(99, 102, 241, 0.18);
+    color: #818cf8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .widget-header h4 {
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+
+  .stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .stat-item {
+    background: var(--bg-panel);
+    padding: 12px;
+    border-radius: var(--radius-sm);
+    text-align: center;
+  }
+
+  .stat-item strong {
+    display: block;
+    font-size: 20px;
+    color: #fff;
+  }
+
+  .stat-item span {
+    font-size: 11px;
+    color: var(--text-secondary);
+  }
+
+  .quick-note-area {
+    width: 100%;
+    min-height: 110px;
+    background: var(--bg-panel);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 10px;
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 12.5px;
+    resize: vertical;
+    outline: none;
+  }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 1000;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-box {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    width: 100%;
+    max-width: 560px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 24px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
+  }
+
+  .modal-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+  }
+
+  .modal-preview-img {
+    width: 100%;
+    max-height: 260px;
+    object-fit: cover;
+    border-radius: var(--radius-md);
+    margin-bottom: 16px;
+    background: #0d111a;
+  }
+
+  /* Toast Notification */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--success);
+    color: #06281e;
+    font-weight: 600;
+    font-size: 13px;
+    padding: 12px 18px;
+    border-radius: var(--radius-sm);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 0.3s ease;
+    z-index: 2000;
+  }
+
+  .toast.show {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  /* Responsive */
+  @media (max-width: 1150px) {
+    .dashboard-shell {
+      grid-template-columns: 230px 1fr;
+    }
+    .right-panel {
+      display: none;
+    }
+  }
+
+  @media (max-width: 780px) {
+    .dashboard-shell {
+      grid-template-columns: 1fr;
+    }
+    .sidebar {
+      position: static;
+      height: auto;
+      border-right: none;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .featured-card {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="dashboard-shell">
+  <!-- Left Sidebar Navigation -->
+  <aside class="sidebar">
+    <div>
+      <div class="brand-header">
+        <div class="brand-avatar" id="brandInitials">PF</div>
+        <div class="brand-info">
+          <h1 id="ownerNameDisplay">Student Portfolio</h1>
+          <span id="ownerRoleDisplay">IT / Web Development</span>
+        </div>
+      </div>
+
+      <nav class="nav-list" role="tablist">
+        <button class="nav-btn active" data-tab="activities">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          My Activities
+        </button>
+        <button class="nav-btn" data-tab="about">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+          About Me
+        </button>
+        <button class="nav-btn" data-tab="contact">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Contact
+        </button>
+      </nav>
+    </div>
+
+    <div class="sidebar-footer">
+      <button class="btn btn-primary" id="openAddModalBtn">+ Add Activity</button>
+      <button class="btn btn-secondary" id="exportHtmlBtn">Save / Download HTML</button>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <main class="main-content">
+    <div class="topbar">
+      <div class="page-title">
+        <h2 id="currentViewTitle">My Activities</h2>
+        <p id="currentViewSubtitle">Browse, preview, and manage your coursework and projects</p>
+      </div>
+      <div class="search-box" id="searchContainer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="searchInput" placeholder="Search activities or tags..." />
+      </div>
+    </div>
+
+    <!-- TAB 1: MY ACTIVITIES -->
+    <section class="page-view active" id="view-activities">
+      <!-- 3D / Featured Stage -->
+      <div class="stage-container">
+        <div class="stage-header">
+          <span class="stage-badge" id="stageCounter">Activity 1 of 1</span>
+          <div class="stage-controls">
+            <button class="icon-btn" id="prevStageBtn" title="Previous">&#8592;</button>
+            <button class="icon-btn" id="nextStageBtn" title="Next">&#8594;</button>
+          </div>
+        </div>
+        <div class="carousel-viewport" id="featuredStage">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- Category Filters -->
+      <div class="filter-bar">
+        <div class="filter-pills" id="categoryFilters">
+          <button class="filter-pill active" data-cat="All">All</button>
+          <button class="filter-pill" data-cat="Laboratory">Laboratory</button>
+          <button class="filter-pill" data-cat="Project">Project</button>
+          <button class="filter-pill" data-cat="Design">Design</button>
+        </div>
+        <span style="font-size: 12px; color: var(--text-muted);" id="resultCountLabel">Showing all activities</span>
+      </div>
+
+      <!-- Activity Cards Grid -->
+      <div class="activities-grid" id="activitiesGrid">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- TAB 2: ABOUT ME -->
+    <section class="page-view" id="view-about">
+      <div class="content-card">
+        <h3>Profile & Background</h3>
+        <p id="aboutBioText" style="color: var(--text-secondary); margin-bottom: 18px;">
+          Hello! Welcome to my interactive portfolio dashboard. Here I compile my laboratory exercises, coding projects, UI/UX prototypes, and academic milestones.
+        </p>
+
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="editNameInput" value="Student Portfolio" />
+        </div>
+        <div class="form-group">
+          <label>Course / Specialization</label>
+          <input type="text" id="editRoleInput" value="IT / Web Development" />
+        </div>
+        <div class="form-group">
+          <label>About Bio</label>
+          <textarea id="editBioInput" rows="4">Hello! Welcome to my interactive portfolio dashboard. Here I compile my laboratory exercises, coding projects, UI/UX prototypes, and academic milestones.</textarea>
+        </div>
+        <button class="btn btn-primary" id="saveProfileBtn">Update Profile</button>
+
+        <h4 style="margin-top: 24px; font-size: 14px;">Core Skills & Tools</h4>
+        <div class="skills-wrap">
+          <span class="skill-chip">HTML5 & CSS3</span>
+          <span class="skill-chip">JavaScript (ES6+)</span>
+          <span class="skill-chip">UI / UX Design</span>
+          <span class="skill-chip">Responsive Layouts</span>
+          <span class="skill-chip">Git & GitHub</span>
+          <span class="skill-chip">Database Fundamentals</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: CONTACT -->
+    <section class="page-view" id="view-contact">
+      <div class="content-card" style="max-width: 640px;">
+        <h3>Get in Touch</h3>
+        <p style="color: var(--text-secondary); font-size: 13.5px; margin-bottom: 20px;">
+          Have questions about any of my activities or want to collaborate on a project? Send a quick message below.
+        </p>
+        <form id="contactForm">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" required placeholder="Juan Dela Cruz" />
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" required placeholder="juan@example.com" />
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea rows="4" required placeholder="Write your message here..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Right Status & Notes Widget Panel -->
+  <aside class="right-panel">
+    <div class="widget-box">
+      <div class="widget-header">
+        <div class="note-icon">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <h4>Portfolio Overview</h4>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-item">
+          <strong id="statTotalCount">0</strong>
+          <span>Activities</span>
+        </div>
+        <div class="stat-item">
+          <strong id="statCategoryCount">0</strong>
+          <span>Categories</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="widget-box">
+      <div class="widget-header">
+        <div class="note-icon">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        </div>
+        <h4>Quick Scratchpad</h4>
+      </div>
+      <textarea class="quick-note-area" id="scratchpadInput" placeholder="Write reminders or notes for your next submission..."></textarea>
+    </div>
+  </aside>
+</div>
+
+<!-- Modal: View Activity Details -->
+<div class="modal-backdrop" id="detailModal">
+  <div class="modal-box">
+    <div class="modal-top">
+      <span class="tag-pill" id="modalCategory">Category</span>
+      <button class="icon-btn" id="closeDetailModalBtn">&#10005;</button>
+    </div>
+    <img id="modalImage" class="modal-preview-img" src="" alt="Activity Preview" />
+    <h3 id="modalTitle" style="font-size: 20px; margin-bottom: 8px;">Activity Title</h3>
+    <p id="modalDate" style="font-size: 12px; color: var(--text-muted); margin-bottom: 14px;">Date</p>
+    <p id="modalDescription" style="font-size: 14px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 20px;">Description</p>
+    <div style="display: flex; justify-content: space-between; gap: 10px;">
+      <button class="btn btn-secondary" id="deleteActivityBtn" style="color: #f87171;">Delete Activity</button>
+      <a id="modalExternalLink" href="#" target="_blank" class="btn btn-primary">Open Link / File</a>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Add New Activity -->
+<div class="modal-backdrop" id="addModal">
+  <div class="modal-box">
+    <div class="modal-top">
+      <h3>Add New Activity</h3>
+      <button class="icon-btn" id="closeAddModalBtn">&#10005;</button>
+    </div>
+    <form id="addActivityForm">
+      <div class="form-group">
+        <label>Activity Title</label>
+        <input type="text" id="newTitle" required placeholder="e.g., Activity 4: Responsive Grid Layout" />
+      </div>
+      <div class="form-group">
+        <label>Category</label>
+        <select id="newCategory">
+          <option value="Laboratory">Laboratory</option>
+          <option value="Project">Project</option>
+          <option value="Design">Design</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Date</label>
+        <input type="text" id="newDate" value="December 2026" />
+      </div>
+      <div class="form-group">
+        <label>Upload Screenshot / Image (Optional)</label>
+        <input type="file" id="newImageFile" accept="image/*" />
+      </div>
+      <div class="form-group">
+        <label>Project Link or URL (Optional)</label>
+        <input type="url" id="newLink" placeholder="https://github.com/..." />
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea id="newDesc" rows="3" required placeholder="Briefly explain what you built or learned..."></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width: 100%;">Save Activity</button>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toastMsg">Saved!</div>
+
+<!-- Embedded Portfolio Data Store -->
+<script type="application/json" class="saved-portfolio" id="portfolioData">
+{
+  "profile": {
+    "name": "Student Portfolio",
+    "role": "IT / Web Development",
+    "bio": "Hello! Welcome to my interactive portfolio dashboard. Here I compile my laboratory exercises, coding projects, UI/UX prototypes, and academic milestones.",
+    "notes": "Remember to click 'Save / Download HTML' after adding new screenshots so changes persist permanently."
+  },
+  "activities": [
+    {
+      "id": "act-1",
+      "title": "Activity 1: Personal Landing Page",
+      "category": "Laboratory",
+      "date": "October 2026",
+      "description": "Built a semantic HTML5 and CSS3 landing page featuring custom flexbox navigation, responsive typography, and dark-mode color variables.",
+      "link": "#",
+      "image": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='360'><rect width='100%' height='100%' fill='%231e293b'/><text x='50%' y='50%' fill='%23818cf8' font-family='sans-serif' font-size='22' font-weight='bold' text-anchor='middle'>Activity 1: Landing Page</text></svg>"
+    },
+    {
+      "id": "act-2",
+      "title": "Activity 2: Interactive JavaScript Calculator",
+      "category": "Laboratory",
+      "date": "November 2026",
+      "description": "Created a keyboard-accessible calculator supporting chained arithmetic operations, history log, and error handling for division by zero.",
+      "link": "#",
+      "image": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='360'><rect width='100%' height='100%' fill='%23172554'/><text x='50%' y='50%' fill='%2338bdf8' font-family='sans-serif' font-size='22' font-weight='bold' text-anchor='middle'>Activity 2: JS Calculator</text></svg>"
+    },
+    {
+      "id": "act-3",
+      "title": "Midterm Project: Student Task Dashboard",
+      "category": "Project",
+      "date": "December 2026",
+      "description": "Designed and developed a multi-tab productivity dashboard with live search filtering, local state management, and modal detail previews.",
+      "link": "#",
+      "image": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='360'><rect width='100%' height='100%' fill='%231e1b4b'/><text x='50%' y='50%' fill='%2334d399' font-family='sans-serif' font-size='22' font-weight='bold' text-anchor='middle'>Midterm Project: Dashboard</text></svg>"
+    }
+  ]
+}
+</script>
+
+<script>
+(function() {
+  // Load initial state from embedded JSON
+  const dataScript = document.getElementById('portfolioData');
+  let state = JSON.parse(dataScript.textContent.trim());
+  let currentCategory = 'All';
+  let searchQuery = '';
+  let activeStageIndex = 0;
+  let activeModalId = null;
+
+  // DOM Elements
+  const navBtns = document.querySelectorAll('.nav-btn');
+  const pageViews = document.querySelectorAll('.page-view');
+  const viewTitle = document.getElementById('currentViewTitle');
+  const viewSubtitle = document.getElementById('currentViewSubtitle');
+  const searchContainer = document.getElementById('searchContainer');
+  const searchInput = document.getElementById('searchInput');
+  const activitiesGrid = document.getElementById('activitiesGrid');
+  const featuredStage = document.getElementById('featuredStage');
+  const stageCounter = document.getElementById('stageCounter');
+  const resultCountLabel = document.getElementById('resultCountLabel');
+
+  const viewMeta = {
+    activities: {
+      title: 'My Activities',
+      subtitle: 'Browse, preview, and manage your coursework and projects',
+      showSearch: true
+    },
+    about: {
+      title: 'About Me',
+      subtitle: 'Customize your portfolio identity and skills',
+      showSearch: false
+    },
+    contact: {
+      title: 'Contact',
+      subtitle: 'Direct inquiry form for collaborators and instructors',
+      showSearch: false
+    }
+  };
+
+  function showToast(msg) {
+    const toast = document.getElementById('toastMsg');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2600);
+  }
+
+  // Navigation Tab Switching
+  navBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-tab');
+      navBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      pageViews.forEach(view => view.classList.remove('active'));
+      const activeSection = document.getElementById('view-' + target);
+      if (activeSection) activeSection.classList.add('active');
+
+      if (viewMeta[target]) {
+        viewTitle.textContent = viewMeta[target].title;
+        viewSubtitle.textContent = viewMeta[target].subtitle;
+        searchContainer.style.display = viewMeta[target].showSearch ? 'block' : 'none';
+      }
+    });
+  });
+
+  // Render Profile
+  function renderProfile() {
+    const { name, role, bio, notes } = state.profile;
+    document.getElementById('ownerNameDisplay').textContent = name;
+    document.getElementById('ownerRoleDisplay').textContent = role;
+    document.getElementById('aboutBioText').textContent = bio;
+    document.getElementById('editNameInput').value = name;
+    document.getElementById('editRoleInput').value = role;
+    document.getElementById('editBioInput').value = bio;
+    document.getElementById('scratchpadInput').value = notes || '';
+
+    const initials = name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase() || 'PF';
+    document.getElementById('brandInitials').textContent = initials;
+  }
+
+  // Filtered Activities Helper
+  function getFilteredActivities() {
+    return state.activities.filter(item => {
+      const matchesCat = currentCategory === 'All' || item.category === currentCategory;
+      const q = searchQuery.toLowerCase();
+      const matchesSearch = !q ||
+        item.title.toLowerCase().includes(q) ||
+        item.description.toLowerCase().includes(q) ||
+        item.category.toLowerCase().includes(q);
+      return matchesCat && matchesSearch;
+    });
+  }
+
+  // Render Featured Stage
+  function renderStage(list) {
+    if (!list.length) {
+      stageCounter.textContent = '0 Activities';
+      featuredStage.innerHTML = `<div style="color: var(--text-muted); text-align: center; padding: 40px;">No activities match your current filter.</div>`;
+      return;
+    }
+
+    if (activeStageIndex >= list.length) activeStageIndex = 0;
+    if (activeStageIndex < 0) activeStageIndex = list.length - 1;
+
+    const item = list[activeStageIndex];
+    stageCounter.textContent = `Featured ${activeStageIndex + 1} of ${list.length}`;
+
+    featuredStage.innerHTML = `
+      <div class="featured-card">
+        <div class="featured-thumb">
+          <img src="${item.image}" alt="${item.title}" />
+        </div>
+        <div class="featured-body">
+          <div>
+            <span class="tag-pill">${item.category}</span>
+            <h3>${item.title}</h3>
+            <p>${item.description}</p>
+          </div>
+          <div class="featured-meta">
+            <span>${item.date}</span>
+            <button class="btn btn-primary" onclick="openDetail('${item.id}')">Inspect Activity</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // Render Grid & Stats
+  function renderActivities() {
+    const filtered = getFilteredActivities();
+    renderStage(filtered);
+
+    resultCountLabel.textContent = `Showing ${filtered.length} of ${state.activities.length} activities`;
+    document.getElementById('statTotalCount').textContent = state.activities.length;
+    const uniqueCats = new Set(state.activities.map(a => a.category));
+    document.getElementById('statCategoryCount').textContent = uniqueCats.size;
+
+    activitiesGrid.innerHTML = filtered.map((item, idx) => `
+      <article class="activity-card ${idx === activeStageIndex ? 'selected' : ''}" data-id="${item.id}" data-idx="${idx}">
+        <div class="card-img">
+          <img src="${item.image}" alt="${item.title}" />
+        </div>
+        <div class="card-body">
+          <div>
+            <span class="tag-pill">${item.category}</span>
+            <h4>${item.title}</h4>
+            <p>${item.description}</p>
+          </div>
+          <div class="card-footer">
+            <span>${item.date}</span>
+            <span style="color: #818cf8; font-weight: 600;">View &rarr;</span>
+          </div>
+        </div>
+      </article>
+    `).join('');
+
+    document.querySelectorAll('.activity-card').forEach(card => {
+      card.addEventListener('click', () => {
+        activeStageIndex = Number(card.getAttribute('data-idx'));
+        renderActivities();
+        openDetail(card.getAttribute('data-id'));
+      });
+    });
+  }
+
+  // Stage Prev/Next Buttons
+  document.getElementById('prevStageBtn').addEventListener('click', () => {
+    activeStageIndex--;
+    renderActivities();
+  });
+
+  document.getElementById('nextStageBtn').addEventListener('click', () => {
+    activeStageIndex++;
+    renderActivities();
+  });
+
+  // Category Filter Clicks
+  document.querySelectorAll('.filter-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      currentCategory = pill.getAttribute('data-cat');
+      activeStageIndex = 0;
+      renderActivities();
+    });
+  });
+
+  // Search Input
+  searchInput.addEventListener('input', (e) => {
+    searchQuery = e.target.value;
+    activeStageIndex = 0;
+    renderActivities();
+  });
+
+  // Detail Modal
+  const detailModal = document.getElementById('detailModal');
+  window.openDetail = function(id) {
+    const item = state.activities.find(a => a.id === id);
+    if (!item) return;
+    activeModalId = id;
+    document.getElementById('modalCategory').textContent = item.category;
+    document.getElementById('modalTitle').textContent = item.title;
+    document.getElementById('modalDate').textContent = item.date;
+    document.getElementById('modalDescription').textContent = item.description;
+    document.getElementById('modalImage').src = item.image;
+
+    const extLink = document.getElementById('modalExternalLink');
+    if (item.link && item.link !== '#') {
+      extLink.href = item.link;
+      extLink.style.display = 'inline-flex';
+    } else {
+      extLink.style.display = 'none';
+    }
+
+    detailModal.classList.add('open');
+  };
+
+  document.getElementById('closeDetailModalBtn').addEventListener('click', () => {
+    detailModal.classList.remove('open');
+  });
+
+  document.getElementById('deleteActivityBtn').addEventListener('click', () => {
+    if (!activeModalId) return;
+    state.activities = state.activities.filter(a => a.id !== activeModalId);
+    detailModal.classList.remove('open');
+    activeStageIndex = 0;
+    renderActivities();
+    showToast('Activity removed.');
+  });
+
+  // Add Activity Modal
+  const addModal = document.getElementById('addModal');
+  document.getElementById('openAddModalBtn').addEventListener('click', () => {
+    addModal.classList.add('open');
+  });
+  document.getElementById('closeAddModalBtn').addEventListener('click', () => {
+    addModal.classList.remove('open');
+  });
+
+  document.getElementById('addActivityForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const title = document.getElementById('newTitle').value.trim();
+    const category = document.getElementById('newCategory').value;
+    const date = document.getElementById('newDate').value.trim() || '2026';
+    const link = document.getElementById('newLink').value.trim() || '#';
+    const description = document.getElementById('newDesc').value.trim();
+    const fileInput = document.getElementById('newImageFile');
+
+    const fallbackSvg = `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='360'><rect width='100%' height='100%' fill='%231e293b'/><text x='50%' y='50%' fill='%23818cf8' font-family='sans-serif' font-size='20' font-weight='bold' text-anchor='middle'>${encodeURIComponent(title)}</text></svg>`;
+
+    const finalizeAdd = (imgData) => {
+      state.activities.unshift({
+        id: 'act-' + Date.now(),
+        title,
+        category,
+        date,
+        link,
+        description,
+        image: imgData
+      });
+      e.target.reset();
+      addModal.classList.remove('open');
+      activeStageIndex = 0;
+      renderActivities();
+      showToast('New activity added!');
+    };
+
+    if (fileInput.files && fileInput.files[0]) {
+      const reader = new FileReader();
+      reader.onload = (ev) => finalizeAdd(ev.target.result);
+      reader.readAsDataURL(fileInput.files[0]);
+    } else {
+      finalizeAdd(fallbackSvg);
+    }
+  });
+
+  // Save Profile Changes
+  document.getElementById('saveProfileBtn').addEventListener('click', () => {
+    state.profile.name = document.getElementById('editNameInput').value.trim() || 'Student Portfolio';
+    state.profile.role = document.getElementById('editRoleInput').value.trim() || 'IT / Web Development';
+    state.profile.bio = document.getElementById('editBioInput').value.trim();
+    renderProfile();
+    showToast('Profile updated!');
+  });
+
+  // Scratchpad Auto-Sync
+  document.getElementById('scratchpadInput').addEventListener('input', (e) => {
+    state.profile.notes = e.target.value;
+  });
+
+  // Contact Form
+  document.getElementById('contactForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    e.target.reset();
+    showToast('Message sent! Thank you.');
+  });
+
+  // Export Self-Contained HTML File
+  document.getElementById('exportHtmlBtn').addEventListener('click', () => {
+    dataScript.textContent = '\n' + JSON.stringify(state, null, 2) + '\n';
+    const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+    const blob = new Blob([fullHtml], { type: 'text/html' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'index.html';
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('Downloaded updated index.html!');
+  });
+
+  // Initialize App
+  renderProfile();
+  renderActivities();
+})();
+</script>
+</body>
+</html>
